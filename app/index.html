@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="非商业、公开目录版 408 历年真题墙">
+  <title>408 公益真题墙</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="408 公益真题墙首页">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span><strong>408</strong> 公益真题墙</span>
+    </a>
+    <p class="slogan">按年份纵览 · 按考点定位 · 公开目录版</p>
+    <div class="controls" aria-label="显示设置">
+      <label class="search-wrap">
+        <span class="sr-only">搜索题目预览</span>
+        <input id="searchInput" type="search" placeholder="搜索题干或考点…" autocomplete="off">
+      </label>
+      <label class="toggle"><input id="difficultyToggle" type="checkbox" checked><span></span>难度</label>
+      <label class="toggle"><input id="scoreToggle" type="checkbox" checked><span></span>分值</label>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="sidebar" aria-label="考点目录">
+      <div class="sidebar-head">
+        <div>
+          <p class="eyebrow">KNOWLEDGE MAP</p>
+          <h1>考点目录</h1>
+        </div>
+        <button id="clearTopic" class="text-button" type="button" hidden>清除</button>
+      </div>
+      <div id="topicTree" class="topic-tree" aria-live="polite">
+        <p class="loading">正在载入考点…</p>
+      </div>
+      <div class="scope-note">
+        <strong>数据边界</strong>
+        <p>仅展示匿名真题墙公开目录，不含受限选项、答案、解析和用户数据。</p>
+      </div>
+    </aside>
+
+    <section class="content">
+      <div class="intro-row">
+        <div>
+          <p class="eyebrow">PAST EXAMS AT A GLANCE</p>
+          <h2>历年真题，一墙尽览</h2>
+          <p id="filterLabel" class="filter-label">正在读取公开目录…</p>
+        </div>
+        <div class="stats" aria-label="目录统计">
+          <div><strong id="questionCount">—</strong><span>题目预览</span></div>
+          <div><strong id="yearCount">—</strong><span>年份</span></div>
+          <div><strong id="topicCount">—</strong><span>细分考点</span></div>
+        </div>
+      </div>
+
+      <div class="legend" aria-label="图例">
+        <span><i class="legend-cell diff-1"></i>基础</span>
+        <span><i class="legend-cell diff-2"></i>常规</span>
+        <span><i class="legend-cell diff-3"></i>进阶</span>
+        <span><i class="legend-cell diff-4"></i>挑战</span>
+        <span class="legend-hint">横向滚动查看全部年份</span>
+      </div>
+
+      <div id="wallScroll" class="wall-scroll" tabindex="0" aria-label="按年份排列的真题墙">
+        <div id="questionWall" class="question-wall">
+          <div class="wall-loading"><span></span>正在整理真题墙…</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>非商业公益演示 · 请在获得内容授权后公开部署</span>
+    <a id="sourceLink" href="https://408.luoyanedu.com/zt/index/index.html" target="_blank" rel="noopener noreferrer">数据来源页面</a>
+  </footer>
+
+  <dialog id="questionDialog" class="question-dialog">
+    <button id="closeDialog" class="dialog-close" type="button" aria-label="关闭">×</button>
+    <div class="dialog-meta">
+      <span id="dialogYear"></span>
+      <span id="dialogIndex"></span>
+      <span id="dialogScore"></span>
+    </div>
+    <p id="dialogTopic" class="dialog-topic"></p>
+    <h3>题目预览</h3>
+    <pre id="dialogPreview" class="dialog-preview"></pre>
+    <div class="restricted-note">
+      <strong>公共目录版</strong>
+      <p>原站正常流程要求登录并开通题库权限，因此这里不复制选项、答案和解析。你可以接入自己编写或已获授权的数据。</p>
+    </div>
+  </dialog>
+
+  <div id="errorState" class="error-state" hidden>
+    <strong>目录载入失败</strong>
+    <p>请先运行爬虫生成数据，并通过本地 HTTP 服务访问本页面。</p>
+    <code>.venv\Scripts\python scraper.py</code>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
+
